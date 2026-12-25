@@ -47,7 +47,12 @@ class Pokenav(private val model: PokenavModelType) :
 						).blockPos
 				val hasAreaSpawner = level.getBlockEntity(posUsedOn)?.let { it is PokeSnackBlockEntity } == true
 				OpenPokenavPacket(
-					os = PokenavOS("Lite", canUseLocation = true),
+					os = PokenavOS(
+    					"Lite",
+    					canUseLocation = true,
+    					canUseContacts = true,
+    					canUseMap = true
+					),
 					fixedAreaPoint = posUsedOn.takeIf { hasAreaSpawner },
 				).sendToPlayer(serverPlayer)
 			}
